@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080a0c">
+  <title>WaveAlert360 | Operations workspace</title>
+  <link rel="icon" type="image/png" href="/wavealert360-icon.png">
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 8c3-4 5 4 9 0s6 4 11 0M2 13c3-4 5 4 9 0s6 4 11 0M2 18c3-4 5 4 9 0s6 4 11 0"/></symbol>
+    <symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-site" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-device" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 8h6M9 12h6"/><circle cx="12" cy="17" r=".7"/></symbol>
+    <symbol id="i-tenant" viewBox="0 0 24 24"><path d="M4 21V5l8-3v19M12 9h8v12M8 7v1m0 4v1m0 4v1m8-5v1m0 3v1M2 21h20"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6m2 4a5 5 0 0 1 3 4v3"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 10a8 8 0 0 0-14-4L3 9m0-6v6h6M4 14a8 8 0 0 0 14 4l3-3m0 6v-6h-6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+  </svg>
+  <header class="topbar">
+    <!-- Original brand asset: prasannapad/wavealert360, v1/images/wavealert360logo.png (03718649); transparent margins trimmed for display. -->
+    <a class="brand" href="/" aria-label="WaveAlert360 home"><img src="/wavealert360-logo.png" alt="WaveAlert360" width="222" height="80"><span class="sr-only">Coastal operations workspace</span></a>
+    <span class="environment-badge"><span class="dot"></span> Development</span>
+    <div class="topbar-actions">
+      <button id="refresh" class="icon-button" hidden><svg><use href="#i-refresh"/></svg><span>Refresh data</span></button>
+      <div id="session" class="session" hidden>
+        <button id="account" class="account-button" aria-label="View your account and access">
+          <span id="avatar" class="avatar" aria-hidden="true"></span>
+          <span class="account-text"><strong id="account-name"></strong><span id="account-email"></span><span id="account-role" class="account-role">Checking access...</span></span>
+        </button>
+        <button id="logout" class="quiet-button">Sign out</button>
+      </div>
+    </div>
+  </header>
+  <aside class="notice"><span class="notice-symbol" aria-hidden="true">i</span><div><strong>Development workspace. Not a live warning system.</strong><span>Live light control, tests and overrides are disabled. NWS observations do not establish beach safety.</span></div></aside>
+  <p id="status" role="status" aria-live="polite">Loading your workspace...</p>
+  <main id="welcome" class="welcome">
+    <div class="welcome-copy"><span class="eyebrow">YOUR COAST. CONNECTED.</span><h1>One workspace.<br>Every shoreline.</h1><p>A clear view of your sites, equipment and team. Built for the people responsible for coastal operations.</p><button id="login" class="primary-button">Sign in with Microsoft <svg><use href="#i-arrow"/></svg></button><p class="welcome-note">Invitation-only access. No public registration.<br>Your assigned role determines what you can see and manage.</p></div>
+    <div class="welcome-visual" aria-hidden="true"><div class="coast-ring ring-one"></div><div class="coast-ring ring-two"></div><div class="coast-ring ring-three"></div><div class="coast-center"><svg><use href="#i-wave"/></svg></div><div class="coast-label label-sites">01 / Connected sites</div><div class="coast-label label-people">02 / Scoped team access</div><div class="coast-label label-evidence">03 / Source evidence</div><span class="visual-caption">CLARITY AT EVERY COASTLINE</span></div>
+  </main>
+  <div id="workspace" class="workspace" hidden>
+    <aside class="sidebar">
+      <div class="nav-label">WORKSPACE</div>
+      <nav aria-label="Workspace">
+        <button data-tab="overview"><svg><use href="#i-dashboard"/></svg>Dashboard</button>
+        <button data-tab="sites"><svg><use href="#i-site"/></svg>Sites</button>
+        <button data-tab="devices"><svg><use href="#i-device"/></svg>Devices</button>
+        <div class="nav-label" data-admin>ADMINISTRATION</div>
+        <button data-tab="tenants" data-admin><svg><use href="#i-tenant"/></svg>Tenants</button>
+        <button data-tab="access" data-admin><svg><use href="#i-people"/></svg>People &amp; access</button>
+        <button data-tab="audit" data-admin><svg><use href="#i-activity"/></svg>Activity</button>
+      </nav>
+      <div class="scope-card"><span class="eyebrow">YOUR ACCESS</span><p id="identity">Checking your permissions...</p><span>Permissions are enforced by the service.</span></div>
+      <div class="sidebar-footer">WaveAlert360<br><span>Development environment</span></div>
+    </aside>
+    <main>
+      <section id="overview" class="panel" aria-labelledby="dashboard-title">
+        <div class="page-heading"><div><span class="eyebrow">WORKSPACE / OVERVIEW</span><h1 id="dashboard-title">Dashboard</h1><p id="greeting">Your network, at a glance.</p></div><button data-tab="devices" class="secondary-button">View devices <svg><use href="#i-arrow"/></svg></button></div>
+        <div id="summary" class="metrics"></div>
+        <div class="dashboard-grid">
+          <section class="surface observations"><div class="section-heading"><div><span class="eyebrow">COASTAL CONDITIONS</span><h3>Across your sites</h3></div><span class="subtle-badge">National Weather Service (NWS)</span></div><p class="section-description">NWS data is collected for each coastal site. Device-reported colors and operator overrides are under Devices. Fresh data alone does not mean a beach is safe.</p><div id="site-cards" class="site-cards"></div></section>
+          <div class="insight-column"><section class="surface"><span class="eyebrow">WHAT NEEDS YOUR ATTENTION</span><h3>Next up</h3><div id="attention"></div></section><section class="commissioning-card"><span class="eyebrow">CONTROL MODE</span><h3>Observe. Review.<br>Commission safely.</h3><p>This backend collects source data and device reports. It does not activate warning lights.</p><span class="mode-badge">Live control disabled</span><p class="small-copy">A device report is not physical lamp verification. An online device does not mean a beach is safe.</p></section></div>
+        </div>
+        <p class="view-footnote">Snapshot of records available to your account, up to 100 per list. Use Refresh data for the latest reports.</p>
+      </section>
+      <section id="tenants" class="panel" hidden>
+        <div class="page-heading"><div><span class="eyebrow">ADMINISTRATION / TENANTS</span><h1>Tenants</h1><p>Customer workspaces. Each tenant can contain multiple sites and devices.</p></div></div>
+        <details class="setup"><summary>Add a tenant</summary><form id="tenant-form"><label>Tenant name<input name="name" placeholder="Agency or organization name" required maxlength="160"></label><button class="primary-button">Create tenant</button></form></details>
+        <div class="surface data-surface"><div id="tenants-table"></div></div>
+      </section>
+      <section id="sites" class="panel" hidden>
+        <div class="page-heading"><div><span class="eyebrow">WORKSPACE / SITES</span><h1>Sites</h1><p>Beaches and installation locations, grouped by tenant.</p></div></div>
+        <details class="setup" data-admin><summary>Add a site</summary><form id="site-form"><label>Tenant<select name="tenantId" data-tenants required></select></label><label>Site name<input name="name" placeholder="Beach or installation name" required maxlength="160"></label><label>Latitude<input name="latitude" type="number" step="any" min="-90" max="90" required></label><label>Longitude<input name="longitude" type="number" step="any" min="-180" max="180" required></label><p class="form-help">Coordinates determine the NWS observation query. Adding a site does not enable automatic warning decisions.</p><button class="primary-button">Create site</button></form></details>
+        <div class="surface data-surface"><div id="sites-table"></div></div>
+      </section>
+      <section id="devices" class="panel" hidden>
+        <div class="page-heading"><div><span class="eyebrow">WORKSPACE / EQUIPMENT</span><h1>Devices</h1><p>Inventory, assignments and the last authenticated device reports.</p></div><span class="subtle-badge">Commissioning only</span></div>
+        <div class="setup-grid" data-admin>
+          <details class="setup"><summary>Register a device</summary><form id="device-form"><p class="form-help">Create an inventory record first. Registration does not provision or connect the physical unit.</p><label>Factory MAC<input name="factoryMac" placeholder="AA:BB:CC:DD:EE:FF" required maxlength="17"></label><label>Manufacturer serial number <span class="optional">Optional</span><input name="manufacturerSerial" maxlength="100"></label><button class="primary-button">Register inventory unit</button></form></details>
+          <details class="setup"><summary>Assign or relocate a device</summary><form id="assignment-form"><label>Device<select name="deviceId" data-devices required></select></label><label>Site<select name="siteId" data-sites data-optional></select></label><label>Installation position<input name="position" placeholder="e.g. North entrance" maxlength="200"></label><p class="form-help">Changing an assignment updates the inventory and history. It does not activate equipment.</p><button class="primary-button">Save assignment</button></form></details>
+        </div>
+        <div class="surface data-surface"><div id="devices-table"></div></div>
+        <p class="view-footnote">Online means a recent authenticated check-in, not verified lamp operation. Offline reports may be stale.</p>
+      </section>
+      <section id="access" class="panel" hidden>
+        <div class="page-heading"><div><span class="eyebrow">ADMINISTRATION / ACCESS</span><h1>People &amp; access</h1><p>Invite your team and control which customer workspaces and sites they can access.</p></div></div>
+        <div class="access-explainer"><div><strong>Platform Admin</strong><span>Manages all tenants, sites, devices and access.</span></div><div><strong>Operator</strong><span>Works only within explicitly assigned tenants and sites.</span></div></div>
+        <div class="setup-grid">
+          <details class="setup"><summary>Invite an Operator</summary><form id="invite-form"><label>Name<input name="displayName" required maxlength="160"></label><label>Email address<input name="email" type="email" placeholder="name@organization.gov" required maxlength="254"></label><label>Tenant<select name="tenantId" data-tenants required></select></label><label>Site scope<select name="siteId" data-sites data-optional></select></label><p class="form-help">Microsoft sends an invitation. All-sites access applies only within the selected tenant. Agency IT policies may require approval.</p><button class="primary-button">Send invitation</button></form></details>
+          <details class="setup"><summary>Grant access to an existing identity</summary><form id="access-form"><p class="form-help">For an identity already present in the Entra directory. Otherwise, use Invite an Operator.</p><label>Entra object ID<input name="objectId" required placeholder="Identity's directory object UUID"></label><label>Display name<input name="displayName" required maxlength="160"></label><label>Role<select name="role"><option value="Operator">Operator</option><option value="PlatformAdmin">Platform Admin</option></select></label><label>Tenant (Operators only)<select name="tenantId" data-tenants data-optional></select></label><label>Site scope<select name="siteId" data-sites data-optional></select></label><button class="primary-button">Grant access</button></form></details>
+        </div>
+        <div class="surface data-surface"><div id="access-table"></div></div>
+      </section>
+      <section id="audit" class="panel" hidden>
+        <div class="page-heading"><div><span class="eyebrow">ADMINISTRATION / AUDIT TRAIL</span><h1>Activity</h1><p>A record of administrative changes. These events are not proof of physical hardware actions.</p></div></div>
+        <div class="surface data-surface"><div id="audit-table"></div></div>
+      </section>
+    </main>
+  </div>
+  <dialog id="details"><div class="dialog-heading"><h2 id="details-title"></h2><button id="close-details" class="quiet-button">Close</button></div><div id="details-body"></div></dialog>
+  <footer class="page-footer">WaveAlert360 <span>Coastal operations / Development only / No operational safety certification</span></footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

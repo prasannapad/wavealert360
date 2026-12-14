@@ -28,6 +28,17 @@ architecture, and contribution information.
 
 ## V2: Industrial EdgeBox edition
 
+The development Azure backend and authenticated portal are under
+[`backend`](backend/README.md), [`portal`](portal/) and [`infra`](infra/).
+They provide tenant/site/device management and read-only NWS observations.
+Live warning control is disabled; the current EdgeBox bench firmware is not
+connected to the backend.
+
+Run the application release checks with
+`backend\.venv\Scripts\python.exe tools\verify.py --environment .azure\dev.json`.
+The [verification guide](backend/README.md#verification) describes the disposable
+SQL/browser suites, 95% per-file coverage floors and deployment gate.
+
 V2 development takes place on `v2-edgebox`, with embedded firmware under
 `firmware/WaveAlert360/`. The initial project uses PlatformIO CLI and the Arduino
 framework; Arduino IDE is not required.

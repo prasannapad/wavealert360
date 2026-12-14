@@ -83,6 +83,15 @@ logs/
 # Azure Functions local dev files
 local.settings.json
 .python_packages/
+.azure/
+node_modules/
+.ruff_cache/
+backend/.deploy/
+portal/config.local.js
+portal/public/config.json
+portal/test-results/
+portal/playwright-report/
+.test-results/
 
 # Test coverage
 .coverage

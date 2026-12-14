@@ -1,0 +1,11 @@
+.venv/
+tests/
+tools/
+sql/
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+**/__pycache__/**
+**/*.pyc
+local.settings.json
+requirements-dev.txt
